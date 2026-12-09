@@ -11,7 +11,7 @@ window.openGuide=function(){const k=GUIDE[CUR_TAB]?CUR_TAB:"objectif",g=GUIDE[k]
   sheet(`<h2>Guide de l'appli</h2><h3>${IN[0]}</h3>${P(IN[1])}<p class="small muted" style="font-style:italic">${CR}</p>
   <h3>Chaque onglet</h3><div class="chips" style="margin-bottom:6px">${ORDER.map(x=>`<button class="chip" aria-pressed="${x===k}" data-gk="${x}">${GUIDE[x][0]}</button>`).join("")}</div><div id="gdtab"><h3 style="margin-top:8px">${g[0]}</h3><p>${g[1]}</p></div>
   <h3>${Q[0]}</h3><p>${Q[1]}</p><h3>${ART[0]}</h3>${P(ART[1])}<h3>${LA[0]}</h3><p>${LA[1]}</p>
-  <h3>${TR[0]}</h3><p>${TR[1]}</p><h3>${DA[0]}</h3><p>${DA[1]}</p><button class="btn secondary" onclick="openMentions()">Mentions légales</button>`);
+  <h3>${TR[0]}</h3><p>${TR[1]}</p><h3>${DA[0]}</h3><p>${DA[1]}</p><a class="btn" href="mailto:contact@galeriedefrance.fr" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">✉️ Nous écrire : contact@galeriedefrance.fr</a><button class="btn secondary" onclick="openMentions()">Mentions légales</button>`);
   const show=x=>{document.querySelectorAll("#sheet [data-gk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gk===x));const t=document.getElementById("gdtab");if(t)t.innerHTML=`<h3 style="margin-top:8px">${GUIDE[x][0]}</h3><p>${GUIDE[x][1]}</p>`;try{if(I18N_UI)i18nUiRun();}catch(e){}};
   document.querySelectorAll("#sheet [data-gk]").forEach(b=>b.onclick=()=>show(b.dataset.gk));
   try{if(I18N_UI)i18nUiRun();}catch(e){}};
